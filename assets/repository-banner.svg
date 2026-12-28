@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">Wildlife Safari Trip Management</title>
+  <desc id="desc">Software Engineering group project. Riviprabha Tharakee Senaratne. Booking management, Java, Spring Boot and MySQL.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102b29"/><stop offset="1" stop-color="#1f4940"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#grid)"/>
+  <path d="M910 360Q1010 180 1280 110V360Z" fill="#09231f" opacity=".65"/>
+  <circle cx="1140" cy="110" r="49" fill="#d6bc7b" opacity=".9"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="64" y="63" fill="#d6bc7b" font-size="15" letter-spacing="3">YEAR 2 / SEMESTER 1 / SOFTWARE ENGINEERING</text>
+    <text x="60" y="138" fill="#f1f5ed" font-size="57" font-weight="700">Wildlife Safari</text>
+    <text x="64" y="185" fill="#c6d8ce" font-size="30">Trip Management System</text>
+    <rect x="64" y="213" width="386" height="2" fill="#d6bc7b"/>
+    <text x="64" y="255" fill="#f1f5ed" font-size="20">Riviprabha Tharakee Senaratne</text>
+    <text x="64" y="287" fill="#b4cbbf" font-size="17">Group project · My focus: Trip Booking Management</text>
+    <text x="64" y="326" fill="#d6bc7b" font-size="14" letter-spacing="2">JAVA 17   /   SPRING BOOT   /   JSP   /   MYSQL</text>
+  </g>
+  <g fill="none" stroke="#b4cbbf" stroke-width="2" opacity=".6">
+    <path d="M960 250l58-54 57 35 77-53 61 39" stroke-dasharray="6 7"/>
+    <circle cx="960" cy="250" r="7" fill="#d6bc7b"/><circle cx="1018" cy="196" r="7"/><circle cx="1075" cy="231" r="7"/><circle cx="1152" cy="178" r="7"/>
+  </g>
+</svg>

@@ -1,132 +1,99 @@
-# 🦁🌿 Wildlife Safari Trip Management System
+![Wildlife Safari — Software Engineering group project](assets/repository-banner.svg)
 
-## Academic context
+# Wildlife Safari Trip Management
 
-This is a **Year 2, Semester 1 Software Engineering group project**. This repository is Riviprabha Tharakee Senaratne's portfolio copy of the team's Wildlife Safari Trip Management System. The module ownership and team credits below are retained from the supplied project.
+A Java web application that connects safari reservations, vehicle allocation, guide schedules, payment records and customer feedback.
 
+**Year 2 · Semester 1 · Software Engineering · Group project**
 
-[![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+This is **Riviprabha Tharakee Senaratne's portfolio edition** of our shared academic project. My credited module is **Trip Booking Management**. This edition adds an original overview and implementation walkthroughs; the application source comes from the team's supplied project archive.
 
-> **A modern, web-based system to manage safari trip operations efficiently.**
+[My booking module](docs/booking-module.md) · [Run locally](docs/local-setup.md) · [Architecture](docs/architecture.md) · [Team & provenance](docs/team.md)
 
-## 📘 About the Project
+## The problem we worked on
 
-The **Wildlife Safari Trip Management System** is a comprehensive full-stack web application designed to digitalize and streamline wildlife safari operations. It replaces traditional manual processes with a centralized digital platform, simplifying trip bookings, vehicle and guide allocation, payment tracking, and feedback management.
+A safari reservation connects several activities: a traveller chooses a trip, staff arrange transport and guides, a payment is recorded, and feedback follows the visit. Our project models these activities as connected modules, with separate traveller and management screens.
 
-This system facilitates smooth coordination between staff, management, and customers, ensuring real-time data availability and efficient decision-making.
+## My focus: trip bookings
 
-### 🌍 Key Impacts
-* **Enhanced Customer Experience:** Seamless online booking reduces wait times.
-* **Operational Efficiency:** Automated workflows minimize human error.
-* **Resource Optimization:** Real-time tracking of vehicles and guides.
-* **Data Security:** Centralized records prevent data loss.
+The booking module connects the customer-facing reservation form to the backend and database:
 
----
+- Create a reservation with a date, customer reference, notes and status.
+- List a customer's bookings and retrieve bookings for a date.
+- Update and delete booking records through REST endpoints.
+- Present traveller bookings and an administrative booking list.
+- Pass the new booking reference to the payment page.
 
-## 🚀 Features
+The [booking walkthrough](docs/booking-module.md) follows an actual request through the JavaScript, controller, service and persistence layers, with links to the implementation.
 
-### 👥 User Roles
-The system supports a secure multi-role login system for the following stakeholders:
-* **Admin:** Manage users, system settings, and overall operations.
-* **Customer:** Book safari trips and provide feedback.
-* **Vehicle Coordinator:** Manage vehicle registration, availability, and maintenance.
-* **Guide:** View and manage assigned safari trips.
-* **Operations Manager:** Oversee trip scheduling, vehicles, and guides.
-* **Finance Personnel:** Handle payments, invoices, and refunds.
+## What the shared application contains
 
-### 🛠 System Modules
-* 🗓️ **Trip Booking & Reservation:** streamlined booking interface.
-* 🚗 **Vehicle Assignment:** Maintenance tracking and allocation.
-* 🧑‍🏫 **Guide Scheduling:** Roster management and conflict resolution.
-* ⭐ **Customer Feedback:** Collection and reporting for service improvement.
-* 💳 **Finance Management:** Payment tracking, invoicing, and refund approvals.
+| Area | What the code covers |
+| --- | --- |
+| Bookings | Reservation creation, lists, editing and customer/date queries |
+| Vehicles | Vehicle records and availability queries |
+| Vehicle assignments | Linking a vehicle to a booking |
+| Guide schedules | Guide-to-booking schedule records |
+| Payments | Payment records associated with users and bookings |
+| Feedback | Customer ratings and comments, with management views |
+| Users | Registration, login, profiles and user management |
 
----
+## How it fits together
 
-## 🧰 Tech Stack
+```mermaid
+flowchart LR
+    A[JSP screens and JavaScript] --> B[REST controllers]
+    B --> C[Services and DTOs]
+    C --> D[Spring Data JPA repositories]
+    D --> E[(MySQL)]
+```
 
-| Component | Technology |
-| :--- | :--- |
-| **Backend** | Java, Spring Boot |
-| **Frontend** | HTML, CSS, Bootstrap, JavaScript, JSP |
-| **Database** | MySQL (via XAMPP) |
-| **Build Tool** | Maven |
-| **Version Control** | Git & GitHub |
+| Layer | Implementation |
+| --- | --- |
+| Runtime | Java 17; Spring Boot 3.5.6 |
+| Web application | Spring MVC, JSP, JavaScript and Tailwind CSS used in the views |
+| Persistence | Spring Data JPA / Hibernate and MySQL Connector/J |
+| Build | Maven; Maven Wrapper included |
 
----
+## Get started
 
-## 💻 Getting Started
+Use JDK 17 or newer and a local MySQL instance. Start from the repository root:
 
-Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
+```bash
+git clone https://github.com/RTSenaratne/wildlife-safari-trip-management.git
+cd wildlife-safari-trip-management
+```
 
-### Prerequisites
-* [Java Development Kit (JDK)](https://www.oracle.com/java/technologies/downloads/) (Version 17 or higher)
-* [Maven](https://maven.apache.org/)
-* [XAMPP](https://www.apachefriends.org/index.html) (or any MySQL server)
+Override the database settings using Spring environment variables, then run with the Maven Wrapper. For Windows PowerShell:
 
-### Installation
+```powershell
+$env:SPRING_DATASOURCE_URL='jdbc:mysql://localhost:3306/trip_db_v2?createDatabaseIfNotExist=true'
+$env:SPRING_DATASOURCE_USERNAME='your_local_database_user'
+$env:SPRING_DATASOURCE_PASSWORD='your_local_database_password'
+.\mvnw.cmd spring-boot:run
+```
 
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/RTSenaratne/wildlife-safari-trip-management.git
-    cd wildlife-safari-trip-management
-    ```
-2.  **Configure the Database**
-    * Open XAMPP and start Apache and MySQL.
-    * Create a new database named `trip_db_v2` (or check `application.properties` for the exact name).
-    * Import the SQL script located in `/src/main/resources/db` (if provided) or allow Hibernate to auto-generate tables.
-3.  **Configure Application Properties**
-    * Navigate to `src/main/resources/application.properties`.
-    * Update your MySQL username and password:
-        ```properties
-        spring.datasource.url=jdbc:mysql://localhost:3306/trip_db_v2
-        spring.datasource.username=root
-        spring.datasource.password=your_password
-        ```
-4.  **Build and Run**
-    ```bash
-    mvn clean install
-    mvn spring-boot:run
-    ```
-5.  **Access the Application**
-    * Open your browser and navigate to: `http://localhost:8080`
+Open **http://localhost:8080/**. The [local setup guide](docs/local-setup.md) covers macOS/Linux, configuration, useful routes and troubleshooting.
 
----
+## Explore the repository
 
-## 👨‍💻 Module Ownership & Team
+```text
+assets/                     Repository presentation
+docs/                       Setup, architecture and contribution notes
+src/main/java/              Spring Boot application and feature modules
+src/main/resources/         Application configuration
+src/main/webapp/            JSP views and browser JavaScript
+src/test/java/              Supplied application context test
+.mvn/                       Maven Wrapper configuration
+pom.xml                     Dependencies and Java version
+```
 
-This project was developed collaboratively with specific module ownership:
+## Project status
 
-| Team Member | Module Responsibility |
-| :--- | :--- |
-| **Rivi** | Trip Booking Management |
-| **Devindi** | Vehicle Assignment System |
-| **Kanishka** | Guide Scheduling System |
-| **Illham** | Customer Feedback Collection |
-| **Thisul** | Vehicle Registration & Management |
-| **Praveen** | Payment Tracking & Approval |
+This repository records an academic prototype. The supplied implementation includes a demonstration admin login in the browser, direct email/password matching in the user service, and differing booking-status options between screens. See the [architecture notes](docs/architecture.md#implementation-boundaries) for details and improvement ideas.
 
----
+Documentation was checked against the source. This portfolio update does not claim that the application has been deployed or that its end-to-end workflows have been tested.
 
-## 🎯 Learning Outcomes
+## Shared work and attribution
 
-This project served as a practical application of:
-* Full-stack web application development.
-* MVC architecture and RESTful API concepts.
-* Real-world system workflows and constraint management.
-* Agile-based teamwork and collaboration.
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-<p align="center">
-  ⭐ If you find this project useful, please consider giving it a star on GitHub! ⭐
-</p>
+Our team credits are preserved in [Team & provenance](docs/team.md). [Thisul Herath's repository](https://github.com/ThisulHerath/Web-based-Wild-Life-Safari-Trip-Management-System) contains the same shared academic project. Individual module responsibilities come from the team's README; this portfolio edition does not attribute all application code to one person.
